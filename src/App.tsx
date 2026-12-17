@@ -11,7 +11,7 @@ const templates = [
   { title:"Encaminhamento da chave PIX", body:"Ok {nome}!\nIrei encaminhar a chave pix ao fórum responsável pela liberação e solicitarei um chamado de atendimento para o senhor.\nPeço que fique atento a qualquer contato da promotoria a partir deste momento, ok? Parabéns por mais esta vitória. 👏🏼" }
 ];
 const blank = {client:"",age:"",phone:"",number:"",value:"",startDate:"",subject:"",consultationUrl:"",status:"Ativo",lastUpdate:"",lastMovementDate:""};
-function load():CaseItem[]{try{const saved=localStorage.getItem(KEY);return saved===null?(initialCases as CaseItem[]):JSON.parse(saved)}catch{return initialCases as CaseItem[]}}
+function load():CaseItem[]{try{const saved=localStorage.getItem(KEY);if(saved===null)return initialCases as CaseItem[];const parsed=JSON.parse(saved) as CaseItem[];return parsed.length?parsed:initialCases as CaseItem[]}catch{return initialCases as CaseItem[]}}
 export default function App(){
  const [items,setItems]=useState<CaseItem[]>(load),[page,setPage]=useState("home"),[search,setSearch]=useState(""),[status,setStatus]=useState("Todos"),[form,setForm]=useState(blank),[adding,setAdding]=useState(false),[selected,setSelected]=useState<CaseItem|null>(null),[toast,setToast]=useState(""),[name,setName]=useState(""),[link,setLink]=useState(""),[menu,setMenu]=useState(false);
  const file=useRef<HTMLInputElement>(null);
