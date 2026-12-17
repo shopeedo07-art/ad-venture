@@ -270,3 +270,12 @@ header{background:rgba(22,18,13,.94);border-color:#4a3b28;color:#e8ddca}
  .hero{background-position:66% center}
  .hero-art{display:none}
 }
+
+
+/* Escolha manual do status de cada processo */
+.process-status-control{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 16px;padding:13px 15px;background:#282218;border:1px solid #655034;border-radius:9px}
+.process-status-control label{font-size:10px;font-weight:700;color:#dfbd7b;letter-spacing:.5px}
+.process-status-control select{min-width:145px;padding:9px 12px;border:1px solid #80643a;border-radius:7px;background:#17130e;color:#f0e5d2;font:600 11px "Plus Jakarta Sans",sans-serif}
+.process-status-control select:focus{outline:2px solid #d5ac67;outline-offset:2px}
+.case-row em{font-style:normal}
+@media(max-width:600px){.process-status-control{align-items:flex-start;flex-direction:column}.process-status-control select{width:100%}}
