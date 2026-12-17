@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import initialCases from "./data/processes.json";
 import { Activity, ArrowUpRight, Bell, BriefcaseBusiness, Check, ChevronDown, ChevronRight, Copy, FileSearch, Files, Filter, FolderOpen, LayoutDashboard, Link2, Menu, MessageCircle, Plus, Search, ShieldCheck, Sparkles, Trash2, Upload, X } from "lucide-react";
 
 type CaseItem = { id:string; client:string; age:string; phone:string; phones:string[]; number:string; value:string; startDate:string; subject:string; consultationUrl:string; status:string; lastUpdate:string; lastMovementDate:string; manualReview:boolean };
@@ -10,7 +11,7 @@ const templates = [
   { title:"Encaminhamento da chave PIX", body:"Ok {nome}!\nIrei encaminhar a chave pix ao fórum responsável pela liberação e solicitarei um chamado de atendimento para o senhor.\nPeço que fique atento a qualquer contato da promotoria a partir deste momento, ok? Parabéns por mais esta vitória. 👏🏼" }
 ];
 const blank = {client:"",age:"",phone:"",number:"",value:"",startDate:"",subject:"",consultationUrl:"",status:"Ativo",lastUpdate:"",lastMovementDate:""};
-function load():CaseItem[]{try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch{return []}}
+function load():CaseItem[]{try{const saved=localStorage.getItem(KEY);return saved===null?(initialCases as CaseItem[]):JSON.parse(saved)}catch{return initialCases as CaseItem[]}}
 export default function App(){
  const [items,setItems]=useState<CaseItem[]>(load),[page,setPage]=useState("home"),[search,setSearch]=useState(""),[status,setStatus]=useState("Todos"),[form,setForm]=useState(blank),[adding,setAdding]=useState(false),[selected,setSelected]=useState<CaseItem|null>(null),[toast,setToast]=useState(""),[name,setName]=useState(""),[link,setLink]=useState(""),[menu,setMenu]=useState(false);
  const file=useRef<HTMLInputElement>(null);
