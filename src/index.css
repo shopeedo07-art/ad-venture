@@ -49,3 +49,53 @@ main{background:var(--cream)}header{background:var(--surface);border-color:var(-
 .consult b{color:#3d2c2c}.consult small{color:#93847f}
 .danger{background:#fae9e7;color:#a52c35}.toast{background:#332326;border:1px solid #634046}
 @media(max-width:700px){.sidebar{background:#21191b}.scrim{background:#21191b99}.hero-art{opacity:.45}}
+
+/* YEDI7 — NOVA TIPOGRAFIA E EXPERIÊNCIA DE ACESSO */
+:root{--wine:#45151f;--scarlet:#b32632;--scarlet-dark:#8e1e2a;--gold:#c7a36a;--cream:#f5eee8;--line:#e8dcd3;--surface:#fffdfa}
+body{font-family:"Plus Jakarta Sans",sans-serif;letter-spacing:-.01em}
+h1,h2,h3,.brand b,.stats article>b,.modal-title h2{font-family:"Cormorant Garamond",serif;letter-spacing:-.025em}
+.heading h1{font-size:36px;font-weight:700}.hero h2{font-family:"Cormorant Garamond",serif;font-size:36px}
+.brand b{font-family:"Cormorant Garamond",serif;font-size:25px;font-weight:700}
+button,input,select{font-family:"Plus Jakarta Sans",sans-serif}
+.sidebar{box-shadow:5px 0 24px #2811160a}.nav{font-size:12px;letter-spacing:.01em}
+.panel,.stats article,.message-card{box-shadow:0 8px 25px #4b20200a;border-radius:15px}
+.primary,.secondary,.danger{border-radius:10px;transition:transform .18s ease,box-shadow .18s ease}
+.primary:hover,.secondary:hover{transform:translateY(-1px)}
+.heading label{letter-spacing:1.8px}.section-heading h3,.panel-head h3{font-family:"Plus Jakarta Sans",sans-serif;font-weight:750}
+.stats article>b{font-family:"Cormorant Garamond",serif;font-size:37px}
+.login-screen{min-height:100vh;display:grid;grid-template-columns:1.08fr .92fr;background:#f7f1eb;position:relative;overflow:hidden;color:#332326}
+.login-visual{min-height:100vh;padding:42px clamp(30px,6vw,90px);background:radial-gradient(circle at 85% 20%,#8b3740 0,transparent 28%),linear-gradient(145deg,#241418 0%,#4b1721 55%,#76232d 100%);color:#fff;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.login-visual:after{content:"";position:absolute;width:560px;height:560px;border:1px solid #ffffff18;border-radius:50%;right:-260px;bottom:-270px;box-shadow:0 0 0 42px #ffffff08,0 0 0 84px #ffffff06}
+.login-brand{display:flex;align-items:center;gap:13px;position:relative;z-index:1}
+.login-brand-mark{width:45px;height:45px;border-radius:14px;background:linear-gradient(145deg,#c33b43,#7d1e2b);border:1px solid #e0a37b55;color:#f6dfc5;display:grid;place-items:center;box-shadow:0 10px 25px #16090b55}
+.login-brand>span{font:700 34px "Cormorant Garamond",serif;letter-spacing:-1px}.login-brand>span span{color:#d8b77f}
+.login-copy{max-width:590px;position:relative;z-index:1;margin-top:-25px}
+.login-kicker{display:inline-flex;align-items:center;gap:9px;font-size:10px;font-weight:800;letter-spacing:2.4px;color:#e0bd8b}
+.login-kicker i{width:23px;height:1px;background:#d9b477}
+.login-copy h1{font:600 clamp(52px,6vw,82px)/.91 "Cormorant Garamond",serif;letter-spacing:-2px;margin:27px 0 20px}
+.login-copy h1 em{font-weight:500;color:#d9b77f}
+.login-copy p{max-width:430px;font-size:14px;line-height:1.9;color:#e1cfca}
+.login-seal{display:flex;align-items:center;gap:10px;margin-top:35px;color:#e4d3c6;font-size:10px;letter-spacing:.03em}
+.login-seal svg{color:#d9b77f}.login-seal b{color:#c69d6d}
+.login-footer{position:relative;z-index:1;font-size:9px;letter-spacing:2px;color:#bda7a2;font-weight:700}.login-footer span{color:#d6b47b;margin:0 6px}
+.login-panel{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:50px 28px;position:relative}
+.login-card{width:min(100%,410px);background:#fffdfa;border:1px solid #ebdfd6;border-radius:22px;padding:clamp(28px,4vw,45px);box-shadow:0 24px 70px #4b202015}
+.login-card-icon{width:48px;height:48px;border-radius:15px;background:#f7e9e4;color:#a62b37;display:grid;place-items:center;margin-bottom:24px}
+.login-eyebrow{font-size:9px;font-weight:800;letter-spacing:2px;color:#a62b37}
+.login-card h2{font:700 39px "Cormorant Garamond",serif;margin:8px 0 0;color:#321e21}
+.login-card>p{font-size:12px;color:#95847e;margin:5px 0 28px}
+.login-card form{display:grid;gap:9px}
+.login-card form>label{font-size:10px;font-weight:800;color:#5b4543;margin-top:7px}
+.login-input-wrap{height:49px;border:1px solid #e8dcd4;border-radius:10px;background:#fff;display:flex;align-items:center;padding:0 14px;gap:10px;color:#a78d80}
+.login-input-wrap:focus-within{border-color:#b64b52;box-shadow:0 0 0 3px #b3263210}
+.login-input-wrap input{border:0;outline:0;background:transparent;min-width:0;flex:1;font-size:12px;color:#39282a}
+.login-input-wrap input::placeholder{color:#b7aaa4}
+.login-submit{height:51px;margin-top:15px;border:0;border-radius:10px;background:linear-gradient(100deg,#9f2430,#c13b42);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:12px;box-shadow:0 10px 22px #9e263022}
+.login-submit:hover{background:linear-gradient(100deg,#811d29,#ad2b37)}.login-submit:disabled{opacity:.65;cursor:wait}
+.login-error{background:#fff0ee;color:#a32630;border:1px solid #f0d1cc;border-radius:8px;padding:10px;font-size:10px}
+.login-protected{border-top:1px solid #f0e7e1;margin-top:24px;padding-top:18px;display:flex;align-items:center;justify-content:center;gap:8px;color:#9a8a83;font-size:10px}
+.login-protected svg{color:#a77b4b}.login-panel-footer{position:absolute;bottom:23px;font-size:9px;color:#a99b94}
+.auth-loading{min-height:100vh;display:flex;align-items:center;justify-content:center;gap:13px;background:#f6eee8;color:#806d68;font-size:12px}
+.logout-button{margin-left:auto;border:0;background:#3b2529;color:#d7b6a5;width:33px;height:33px;border-radius:9px;display:grid;place-items:center}
+.logout-button:hover{background:#633039;color:#fff}
+@media(max-width:760px){.login-screen{grid-template-columns:1fr}.login-visual{min-height:290px;padding:25px 25px 30px}.login-copy{margin:35px 0 15px}.login-copy h1{font-size:51px;margin:17px 0 10px}.login-copy p{font-size:11px;line-height:1.6;max-width:360px}.login-seal{margin-top:18px;flex-wrap:wrap}.login-footer{display:none}.login-visual:after{width:320px;height:320px;right:-190px;bottom:-220px}.login-panel{padding:28px 18px 65px}.login-card{padding:27px 23px}.login-panel-footer{bottom:20px}.heading h1{font-size:32px}}
