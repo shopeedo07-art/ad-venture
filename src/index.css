@@ -279,3 +279,25 @@ header{background:rgba(22,18,13,.94);border-color:#4a3b28;color:#e8ddca}
 .process-status-control select:focus{outline:2px solid #d5ac67;outline-offset:2px}
 .case-row em{font-style:normal}
 @media(max-width:600px){.process-status-control{align-items:flex-start;flex-direction:column}.process-status-control select{width:100%}}
+
+/* Yedi7 — tipografia refinada sem alterar a estrutura das telas */
+body,button,input,select,textarea{
+ font-family:"Plus Jakarta Sans",Arial,sans-serif;
+}
+h1,h2,h3,.brand b,.stats article>b,.hero h2,.modal-title h2,.message-card h3{
+ font-family:"Cormorant Garamond",Georgia,serif;
+}
+.heading h1{font-size:34px;font-weight:600;letter-spacing:-.35px}
+.section-heading h3,.panel-head h3{font-size:20px;font-weight:600}
+.case-status-select{
+ flex:0 0 auto;min-width:100px;padding:7px 9px;border-radius:7px;
+ border:1px solid #80643a;background:#17130e;color:#f0e5d2;
+ font:600 10px "Plus Jakarta Sans",sans-serif;cursor:pointer;
+}
+.case-status-select.active{border-color:#71865a;color:#c7d7aa}
+.case-status-select.archived{border-color:#9a7650;color:#e3bd87}
+.case-status-select:focus{outline:2px solid #d5ac67;outline-offset:2px}
+@media(max-width:700px){
+ .heading h1{font-size:31px}
+ .case-status-select{min-width:88px;max-width:96px;padding:6px 5px;font-size:9px}
+}
