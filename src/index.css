@@ -197,3 +197,76 @@ header{background:#17140f;border-color:var(--y7-line);color:#d9cdb8}
 .message-tracker b{font-size:11px;color:#eee5d5}
 .message-tracker small{font-size:9px;color:#b3a58e}
 @media(max-width:700px){.message-status{font-size:8px;padding:6px 7px}.message-tracker{align-items:flex-start;flex-direction:column}.case-row .message-status{max-width:110px;white-space:normal}}
+
+
+/* Yedi7 — fotografia de referência enviada pelo usuário */
+body{
+ background-color:#100d09;
+ background-image:linear-gradient(90deg,rgba(12,9,6,.94),rgba(16,11,7,.82) 52%,rgba(18,12,7,.70)),url("/64783621-2996-498f-95a8-f78b84352b4c.webp");
+ background-size:cover;
+ background-position:center center;
+ background-attachment:fixed;
+ color:#eee5d5;
+}
+.shell{background:linear-gradient(90deg,rgba(14,11,8,.96),rgba(17,13,9,.84));}
+main,.main-content,.page-content{background:transparent}
+.sidebar{background:rgba(24,20,15,.97);border-right:1px solid #55452f;color:#eee5d5}
+.brand b,.workspace b,.user b,.nav{color:#eee5d5}
+.brand small,.side-caption,.workspace small,.user small{color:#b7a384}
+.brand-icon,.initials,.top-initials,.user-avatar{background:linear-gradient(145deg,#d9b16b,#89612f);color:#24190d;border:1px solid #f0d49a}
+.nav:hover,.nav.active{background:linear-gradient(100deg,#49371f,#2b2115);color:#f1cc83}
+.nav span,.secure{background:#302519;color:#dfbd7b;border:1px solid #59452a}
+header{background:rgba(22,18,13,.94);border-color:#4a3b28;color:#e8ddca}
+.heading h1,.section-heading h3,.panel-head h3,.modal-title h2{font-family:"Cormorant Garamond",Georgia,serif;color:#f1e7d7}
+.heading p,.section-heading p,.panel-head p{color:#b8a990}
+.primary,.hero button,.login-submit{background:linear-gradient(105deg,#f0cf8e,#c58d3c);color:#21180d;border:1px solid #f4d99f}
+.secondary,.logout-button{background:#292117;border:1px solid #655034;color:#e6c88d}
+.hero{
+ background-image:linear-gradient(90deg,rgba(12,9,6,.96) 0%,rgba(18,12,7,.86) 43%,rgba(18,12,7,.24) 100%),url("/64783621-2996-498f-95a8-f78b84352b4c.webp");
+ background-size:cover;
+ background-position:center 43%;
+ border:1px solid #8a693d;
+ color:#f1e7d7;
+ box-shadow:0 14px 35px #0008;
+}
+.hero small,.heading label,.modal-title label{color:#e0bd7b}
+.hero h2{font:600 39px/1.05 "Cormorant Garamond",Georgia,serif;color:#f1e7d7}
+.hero h2 span{color:#e2b96d}
+.hero p{color:#d2c3ab}
+.hero-art{display:none}
+.stats article,.panel,.message-card,.modal,.login-card{
+ background:linear-gradient(145deg,rgba(35,29,21,.97),rgba(22,18,13,.97));
+ border:1px solid #51412c;color:#eee5d5;
+ box-shadow:0 10px 30px #0005;
+}
+.stats article>b{font:600 34px "Cormorant Garamond",Georgia,serif;color:#f0dfc2}
+.stats article>div span,.stats article>small,.recent small,.shortcuts small{color:#b5a58d}
+.recent{background:rgba(35,29,21,.82);border-color:#51412c;color:#eee5d5}
+.recent b,.shortcuts b,.message-card h3{color:#eee5d5}
+.toolbar .search,.toolbar .filter,.message-setup input,.form input,.form select,.login-input-wrap{
+ background:#17130e;border-color:#59472e;color:#eee5d5
+}
+.search input,.filter select,.login-input-wrap input{background:transparent;color:#eee5d5}
+.backdrop{background:#080604d9;backdrop-filter:blur(7px)}
+.modal{background:#1d1913;border:1px solid #705936}
+.details .detail-field,.modal-actions{border-color:#51412c}
+.detail-field span,.modal-title p{color:#b6a58c}
+.detail-field b{color:#eee5d5}
+.login-visual{
+ background-image:linear-gradient(90deg,rgba(12,9,6,.90),rgba(17,11,7,.63)),url("/64783621-2996-498f-95a8-f78b84352b4c.webp");
+ background-size:cover;background-position:center;
+ color:#f2e8d8;
+}
+.login-copy h1{font-family:"Cormorant Garamond",Georgia,serif;color:#f2e8d8}
+.login-copy h1 em,.login-kicker,.login-eyebrow{color:#dfb76c}
+.login-panel{background:rgba(17,14,10,.98)}
+.login-card{background:linear-gradient(145deg,#241e15,#17130e);border-color:#6a5232}
+.login-card h2{font-family:"Cormorant Garamond",Georgia,serif;color:#f2e8d8}
+.login-card>p,.login-protected,.login-panel-footer{color:#b6a58c}
+.login-input-wrap:focus-within{border-color:#d4aa62;box-shadow:0 0 0 3px #d4aa6218}
+@media(max-width:700px){
+ body{background-position:62% center}
+ .shell{background:rgba(14,11,8,.92)}
+ .hero{background-position:66% center}
+ .hero-art{display:none}
+}
