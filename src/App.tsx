@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import initialCases from "./data/processes.json";
 import libraryImage from "./assets/legal-library.png.asset.json";
+import libraryVideo from "./assets/legal-library-loop.mp4.asset.json";
 import { Activity, ArrowUpRight, Bell, BriefcaseBusiness, Check, ChevronDown, ChevronRight, Copy, FileSearch, Files, Filter, FolderOpen, LayoutDashboard, Link2, Menu, MessageCircle, Plus, Search, ShieldCheck, Sparkles, Trash2, Upload, X } from "lucide-react";
 
 type CaseItem = { id:string; client:string; age:string; phone:string; phones:string[]; number:string; value:string; startDate:string; subject:string; consultationUrl:string; status:string; lastUpdate:string; lastMovementDate:string; manualReview:boolean };
@@ -13,6 +14,17 @@ const templates = [
 ];
 const blank = {client:"",age:"",phone:"",number:"",value:"",startDate:"",subject:"",consultationUrl:"",status:"Ativo",lastUpdate:"",lastMovementDate:""};
 function load():CaseItem[]{try{const saved=localStorage.getItem(KEY);if(saved===null)return initialCases as CaseItem[];const parsed=JSON.parse(saved) as CaseItem[];return parsed.length?parsed:initialCases as CaseItem[]}catch{return initialCases as CaseItem[]}}
+function LegalBackdrop(){
+ const video=useRef<HTMLVideoElement>(null);
+ const [playing,setPlaying]=useState(false);
+ useEffect(()=>{
+  const preference=window.matchMedia("(prefers-reduced-motion: reduce)");
+  const update=()=>{if(preference.matches){video.current?.pause();setPlaying(false)}else{video.current?.play().then(()=>setPlaying(true)).catch(()=>setPlaying(false))}};
+  update();preference.addEventListener("change",update);
+  return()=>preference.removeEventListener("change",update);
+ },[]);
+ return <><video ref={video} className="hero-photo" src={libraryVideo.url} poster={libraryImage.url} muted loop playsInline preload="metadata" aria-label="Justiça em bronze com iluminação dourada" onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)}/><button className="video-toggle" aria-label={playing?"Pausar vídeo":"Reproduzir vídeo"} onClick={()=>{if(playing){video.current?.pause()}else{video.current?.play().catch(()=>setPlaying(false))}}}>{playing?"Ⅱ":"▷"}</button></>;
+}
 export default function App(){
  const [items,setItems]=useState<CaseItem[]>(load),[page,setPage]=useState("home"),[search,setSearch]=useState(""),[status,setStatus]=useState("Todos"),[form,setForm]=useState(blank),[adding,setAdding]=useState(false),[selected,setSelected]=useState<CaseItem|null>(null),[toast,setToast]=useState(""),[name,setName]=useState(""),[link,setLink]=useState(""),[menu,setMenu]=useState(false);
  const file=useRef<HTMLInputElement>(null);
@@ -30,7 +42,7 @@ export default function App(){
   <main><header><button aria-label="Abrir menu" className="hamb" onClick={()=>setMenu(true)}><Menu/></button><div className="crumb">Ad-Venture <ChevronRight size={14}/><b>{nav.find(x=>x[0]===page)?.[1]}</b></div><div className="header-right"><span>Painel do escritório</span><Bell size={18}/><div className="top-initials">ZC</div></div></header>
   <div className="content">
    {page==="home"&&<><div className="heading"><div><label><Sparkles size={13}/> SEU ESCRITÓRIO, EM ORDEM</label><h1>Visão geral</h1><p>Acompanhe seus processos e encontre as informações que precisa.</p></div><button className="primary" onClick={()=>setAdding(true)}><Plus size={17}/> Novo processo</button></div>
-    <section className="hero"><img className="hero-photo" src={libraryImage.url} alt="Estátua da Justiça em uma biblioteca jurídica"/><div className="hero-copy"><small><ShieldCheck size={14}/> EXCELÊNCIA EM CADA DETALHE</small><h2>Olá, Zaira.<br/>Seu escritório,<br/><span>em boas mãos.</span></h2><p>Mais clareza para sua rotina.<br/>Mais atenção ao que realmente importa.</p><button onClick={()=>setPage("cases")}>Acessar meus processos <ArrowUpRight size={17}/></button></div><div className="hero-signature">JUSTIÇA · DIREITO · CONFIANÇA</div></section>
+    <section className="hero"><LegalBackdrop/><div className="hero-copy"><small><ShieldCheck size={14}/> EXCELÊNCIA EM CADA DETALHE</small><h2>Olá, Zaira.<br/>Seu escritório,<br/><span>em boas mãos.</span></h2><p>Mais clareza para sua rotina.<br/>Mais atenção ao que realmente importa.</p><button onClick={()=>setPage("cases")}>Acessar meus processos <ArrowUpRight size={17}/></button></div><div className="hero-signature">JUSTIÇA · DIREITO · CONFIANÇA</div></section>
     <div className="values-strip"><div><ShieldCheck/><span>Compromisso com<br/><b>a Justiça</b></span></div><div><BriefcaseBusiness/><span>Organização para<br/><b>o seu escritório</b></span></div><div><MessageCircle/><span>Atendimento<br/><b>personalizado</b></span></div></div>
     <div className="section-heading"><div><h3>Resumo da carteira</h3><p>Indicadores conforme os registros cadastrados.</p></div><span className="live"><i/> Atualizado agora</span></div>
     <div className="stats"><article><div><span>Total de processos</span><FolderOpen/></div><b>{items.length}</b><small>Registros na carteira</small></article><article><div><span>Processos ativos</span><Activity/></div><b>{active}</b><small>Em acompanhamento</small></article><article><div><span>Encerrados</span><Check/></div><b>{items.length-active}</b><small>Finalizados ou arquivados</small></article></div>
