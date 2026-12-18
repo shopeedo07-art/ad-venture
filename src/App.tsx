@@ -6,12 +6,12 @@ type CaseItem = { id:string; client:string; age:string; phone:string; phones:str
 const KEY = "yedi7-processes-v1";
 const LEGACY_KEY = "adventure-processes-v1";
 const templates = [
-  { title:"Atualização de andamento", body:"Oi {nome} ! Boa noite, tudo bem?\\n\\nVenho desejar uma ótima {dia} e te atualizar referente ao último andamento do processo. 🙌🏽" },
-  { title:"Alvará expedido", body:"Vou bem, obrigado. 🙏🏼\\nNa data de hoje realizei a consulta aos autos e vi que o juízo expediu o alvará autorizando o pagamento de sua ação." },
+  { title:"Atualização de andamento", body:"Oi {nome} ! Boa noite, tudo bem?\n\nVenho desejar uma ótima {dia} e te atualizar referente ao último andamento do processo. 🙌🏽" },
+  { title:"Alvará expedido", body:"Vou bem, obrigado. 🙏🏼\nNa data de hoje realizei a consulta aos autos e vi que o juízo expediu o alvará autorizando o pagamento de sua ação." },
   { title:"Escolha do recebimento", body:"Será necessário apenas informarmos ao magistrado um meio de recebimento de sua escolha, podendo optar por depósito ou chave pix." },
-  { title:"Encaminhamento da chave PIX", body:"Ok {nome}!\\nIrei encaminhar a chave pix ao fórum responsável pela liberação e solicitarei um chamado de atendimento para o senhor.\\nPeço que fique atento a qualquer contato da promotoria a partir deste momento, ok? Parabéns por mais esta vitória. 👏🏼" }
+  { title:"Encaminhamento da chave PIX", body:"Ok {nome}!\nIrei encaminhar a chave pix ao fórum responsável pela liberação e solicitarei um chamado de atendimento para o senhor.\nPeço que fique atento a qualquer contato da promotoria a partir deste momento, ok? Parabéns por mais esta vitória. 👏🏼" }
 ];
-function formatClientName(value:string){return value.trim().split(/\\s+/).filter(Boolean).slice(0,2).map(part=>part.charAt(0).toLocaleUpperCase("pt-BR")+part.slice(1).toLocaleLowerCase("pt-BR")).join(" ")}
+function formatClientName(value:string){return value.trim().split(/\s+/).filter(Boolean).slice(0,2).map(part=>part.charAt(0).toLocaleUpperCase("pt-BR")+part.slice(1).toLocaleLowerCase("pt-BR")).join(" ")}
 function currentWeekday(){return new Intl.DateTimeFormat("pt-BR",{weekday:"long",timeZone:"America/Sao_Paulo"}).format(new Date()).toLocaleLowerCase("pt-BR")}
 const blank = {client:"",age:"",phone:"",number:"",value:"",startDate:"",subject:"",consultationUrl:"",status:"Ativo",lastUpdate:"",lastMovementDate:""};
 function load():CaseItem[]{try{const saved=localStorage.getItem(KEY)??localStorage.getItem(LEGACY_KEY);const parsed=(saved===null?initialCases as CaseItem[]:JSON.parse(saved) as CaseItem[]);return parsed.map(x=>({...x,status:x.status==="Encerrado"?"Arquivado":(x.status||"Ativo")}))}catch{return initialCases as CaseItem[]}}
